@@ -27,14 +27,14 @@ Use fresh, disposable PostgreSQL 16 databases with names ending in `_test`. Expo
 
 1. Run `corepack pnpm db:migrate:deploy` and `corepack pnpm db:seed`. Run `corepack pnpm api:generate` and rebuild the shared package. Check the generated OpenAPI and TypeScript changes together.
 2. Run `corepack pnpm --filter @swiggy-occasion/api test:phase1`, then repeat for test:phase2 and test:phase3 in sequence.
-3. Point DATABASE_URL at a second fresh test database, migrate and seed it. Install Chrome. Export NEXT_PUBLIC_API_URL as `http://localhost:4599/api/v1` and run `corepack pnpm --filter @swiggy-occasion/web build` before `corepack pnpm --filter @swiggy-occasion/web test:phase4`. The suite includes Phase 5 cross-role coverage. Leave ports 3599 and 4599 free. The API address is compiled into browser code.
+3. Point DATABASE_URL at a second fresh test database, migrate and seed it. Install Chrome. Export NEXT_PUBLIC_API_URL as `http://localhost:4599/api/v1` and run `corepack pnpm --filter @swiggy-occasion/web build` before `corepack pnpm --filter @swiggy-occasion/web test:phase4`. The suite includes Phase 5 cross-role coverage. Leave ports 3599 and 4599 free. The API address is compiled into the web server rewrites.
 4. Restore the normal API URL, then run `corepack pnpm build`, `corepack pnpm typecheck` and `corepack pnpm audit`.
 
 ## Production Compose
 
 Use a separate ignored .env.production file. Set POSTGRES_DB, POSTGRES_USER and a random POSTGRES_PASSWORD. Match them in DATABASE_URL using host `postgres` and port 5432 with URL-encoded credentials. Use a unique POSTGRES_VOLUME per deployment. Generate independent random JWT_ACCESS_SECRET and JWT_REFRESH_SECRET values of at least 32 characters each.
 
-Set WEB_ORIGIN to the public HTTPS web origin, include it in CORS_ORIGIN and set NEXT_PUBLIC_API_URL to the public HTTPS API base including /api/v1 before building. Proxy the web and API ports (WEB_PORT and API_PORT, default 3000 and 4000) behind TLS, restrict direct access and support Socket.IO upgrades. Keep DEMO_MODE, ALLOW_SIMULATED_PAYMENTS and ALLOW_SANDBOX_DEMO_IN_PROD explicitly false. The server rejects enabled demo or simulation flags in production without the sandbox override. No real payment processor is included.
+Set WEB_ORIGIN to the public HTTPS web origin, include it in CORS_ORIGIN and serve the web port behind TLS with Socket.IO upgrades. Compose routes the web server to http://api:4000/api/v1 internally. Restrict direct access to the published API port. Keep DEMO_MODE, ALLOW_SIMULATED_PAYMENTS and ALLOW_SANDBOX_DEMO_IN_PROD explicitly false. The server rejects enabled demo or simulation flags in production without the sandbox override. No real payment processor is included.
 
 ```sh
 docker compose --env-file .env.production -f docker-compose.prod.yml up --build --wait

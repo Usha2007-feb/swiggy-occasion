@@ -14,6 +14,39 @@ async function screen(page: Page, name: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 }
 
+test('same-origin login, rotation, CSRF, socket upgrade and logout', async ({ page, baseURL }) => {
+  const apiOrigins = new Set<string>();
+  let upgraded = false;
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/api/v1/') || url.pathname.startsWith('/socket.io')) apiOrigins.add(url.origin);
+  });
+  page.on('websocket', socket => {
+    const url = new URL(socket.url());
+    if (url.pathname === '/socket.io' && url.host === new URL(baseURL!).host) {
+      socket.on('framereceived', frame => {
+        if (frame.payload.toString() === '3probe') upgraded = true;
+      });
+    }
+  });
+  await login(page, 'Aarav');
+  const cookies = () => page.context().cookies();
+  const before = (await cookies()).find(c => c.name === 'refresh_token');
+  expect(before?.httpOnly && before.sameSite === 'Lax' && before.path === '/api/v1/auth').toBe(true);
+  const denied = await page.request.post('/api/v1/auth/logout', { headers: { Origin: 'https://untrusted.example' } });
+  expect(denied.status()).toBe(403);
+  expect(await page.evaluate(async () => (await fetch('/api/v1/auth/refresh', { method: 'POST' })).status)).toBe(200);
+  const after = (await cookies()).find(c => c.name === 'refresh_token');
+  expect(!!after && after.value !== before?.value).toBe(true);
+  await page.goto('/events/fest-2027');
+  await screen(page, 'Participating stalls');
+  await expect.poll(() => upgraded).toBe(true);
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect.poll(async () => (await cookies()).some(c => ['access_token', 'refresh_token'].includes(c.name))).toBe(false);
+  expect((await page.request.get('/api/v1/auth/me')).status()).toBe(401);
+  expect([...apiOrigins]).toEqual([baseURL]);
+});
+
 test('attendee checkout, vendor handover and authenticated live tracking', async ({ page, browser }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page, 'Aarav');

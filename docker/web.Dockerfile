@@ -12,7 +12,7 @@ FROM deps AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
-RUN node -e "const u = new URL(process.env.NEXT_PUBLIC_API_URL); if (u.origin + '/api/v1' !== process.env.NEXT_PUBLIC_API_URL || !(u.protocol === 'https:' || (u.protocol === 'http:' && ['localhost','127.0.0.1'].includes(u.hostname)))) throw Error('Set NEXT_PUBLIC_API_URL to the public HTTPS API base ending in /api/v1')"
+RUN test -n "$NEXT_PUBLIC_API_URL" || (echo 'Set NEXT_PUBLIC_API_URL before building the frontend' && exit 1)
 COPY packages/shared packages/shared
 COPY apps/web apps/web
 RUN pnpm --filter @swiggy-occasion/shared build \

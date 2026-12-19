@@ -59,7 +59,8 @@ services:
       context: .
       dockerfile: docker/web.Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        # The web server reaches the API on the private Compose network.
+        NEXT_PUBLIC_API_URL: http://api:4000/api/v1
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ || exit 1"]

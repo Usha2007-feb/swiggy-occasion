@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { State } from '../components/ui';
 
-const origin = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/(\/api\/v1)?\/?$/, '');
+const origin = typeof window === 'undefined' ? '' : window.location.origin;
 let refreshing: Promise<boolean> | undefined;
 const apiOptions = { baseUrl: origin, headers: { 'X-Requested-With': 'SwiggyOccasion' } };
 const sessions = createApiClient(apiOptions);
@@ -82,7 +82,7 @@ export function useRooms(...names: (string | false | undefined)[]) {
   const key = names.filter(Boolean).join(',');
   useEffect(() => {
     if (!user || !key) return;
-    const socket = io(origin, { withCredentials: true });
+    const socket = io(origin, { withCredentials: true, addTrailingSlash: false });
     let timer: ReturnType<typeof setTimeout>;
     let disposed = false;
     const update = () => {
