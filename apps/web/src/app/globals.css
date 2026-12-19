@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #984800;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #fc8019;
+  --color-on-primary-container: #5e2a00;
+  --color-secondary: #895029;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #feb383;
+  --color-on-secondary-container: #79431d;
+  --color-tertiary: #006590;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #00adf3;
+  --color-on-tertiary-container: #003d59;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #fff8f5;
+  --color-on-background: #241912;
+  --color-surface: #fff8f5;
+  --color-surface-dim: #ebd6ca;
+  --color-surface-bright: #fff8f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff1ea;
+  --color-surface-container: #ffeadf;
+  --color-surface-container-high: #fae4d8;
+  --color-surface-container-highest: #f4ded3;
+  --color-surface-variant: #fcdccb;
+  --color-on-surface: #241912;
+  --color-on-surface-variant: #574236;
+  --color-outline: #8b7264;
+  --color-outline-variant: #dec1b0;
+}
+
+[data-theme='dark'] {
+  --color-primary: #ffb689;
+  --color-on-primary: #512300;
+  --color-primary-container: #fc8019;
+  --color-on-primary-container: #5e2a00;
+  --color-secondary: #ffb689;
+  --color-on-secondary: #512401;
+  --color-secondary-container: #6d3914;
+  --color-on-secondary-container: #eea576;
+  --color-tertiary: #87ceff;
+  --color-on-tertiary: #00344d;
+  --color-tertiary-container: #00adf3;
+  --color-on-tertiary-container: #003d59;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-background: #1b110b;
+  --color-on-background: #f4ded3;
+  --color-surface: #1b110b;
+  --color-surface-dim: #1b110b;
+  --color-surface-bright: #44362e;
+  --color-surface-container-lowest: #160c06;
+  --color-surface-container-low: #241912;
+  --color-surface-container: #291d16;
+  --color-surface-container-high: #342720;
+  --color-surface-container-highest: #3f322a;
+  --color-surface-variant: #574236;
+  --color-on-surface: #f4ded3;
+  --color-on-surface-variant: #dec1b0;
+  --color-outline: #a68b7c;
+  --color-outline-variant: #574236;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}

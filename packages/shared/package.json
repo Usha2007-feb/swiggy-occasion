@@ -1,0 +1,28 @@
+{
+  "name": "@swiggy-occasion/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "generate": "redocly lint openapi.json --extends=spec && openapi-typescript openapi.json -o src/api.generated.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "openapi-typescript": "^7.10.0",
+    "@redocly/cli": "^2.0.0"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.15.0"
+  }
+}

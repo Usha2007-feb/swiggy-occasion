@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Coverage & tests
+coverage/
+playwright-report/
+test-results/
+
+# Local Docker data (use named volumes instead)
+pgdata/
+*.pem
+*.key
+*.p12
+*.pfx
+next-env.d.ts
+*.dump
+*.bak
+*.sqlite*
+.envrc
